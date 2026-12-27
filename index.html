@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SATRIA (Live View KRL Jabodetabek - Real-Time Tracker)</title>
+  <title>Live View KRL Jabodetabek, KA Bandara & KA Jarak Jauh</title>
 
   <!-- Leaflet CSS (CDN) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
@@ -316,6 +316,26 @@
       cursor: pointer;
     }
 
+
+    .info-panel { padding: 12px 16px; background:#111c31; border-bottom:1px solid #334155; max-height:245px; overflow:auto; }
+    .info-panel h3 { font-size:.9rem; color:#38bdf8; margin-bottom:8px; }
+    .info-panel p,.info-panel li { font-size:.76rem; color:#cbd5e1; line-height:1.5; }
+    .info-panel a { color:#7dd3fc; text-decoration:none; }
+    .info-panel table { width:100%; border-collapse:collapse; margin:7px 0; font-size:.72rem; }
+    .info-panel td,.info-panel th { padding:5px 3px; border-bottom:1px solid #334155; text-align:left; }
+    .info-panel .notice { color:#fbbf24; margin-top:6px; }
+    #chat-launch { position:absolute; right:22px; bottom:22px; z-index:1200; background:#0284c7; color:white; border:0; border-radius:30px; padding:12px 17px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px #0008; }
+    #chat-box { display:none; position:absolute; right:20px; bottom:78px; width:min(350px,calc(100vw - 30px)); height:420px; max-height:65vh; z-index:1300; background:#0f172a; border:1px solid #38bdf8; border-radius:12px; box-shadow:0 8px 28px #0009; overflow:hidden; flex-direction:column; }
+    #chat-box.open { display:flex; }
+    .chat-head { padding:12px; background:#1e293b; display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+    #chat-messages { flex:1; overflow:auto; padding:10px; display:flex; flex-direction:column; gap:8px; }
+    .chat-msg { background:#1e293b; padding:8px 10px; border-radius:9px; font-size:.8rem; overflow-wrap:anywhere; }
+    .chat-msg b { color:#7dd3fc; }
+    .chat-compose { display:flex; gap:6px; padding:9px; border-top:1px solid #334155; }
+    .chat-compose input { min-width:0; flex:1; padding:9px; border-radius:7px; border:1px solid #475569; background:#1e293b; color:white; }
+    .chat-compose button,.chat-head button { border:0; border-radius:7px; padding:8px 10px; background:#0284c7; color:white; cursor:pointer; }
+    .station-popup a { color:#0369a1; }
+
     @media (max-width: 768px) {
       #sidebar {
         position: absolute;
@@ -381,8 +401,32 @@
       </div>
     </div>
 
+    <section class="info-panel" id="rail-info">
+      <h3>✈ Bogor ⇄ Bandara Soekarno-Hatta</h3>
+      <p><b>Rute langsung Commuter Line Basoetta:</b> Bogor → Depok Baru → Manggarai → BNI City → Duri → Rawa Buaya → Batu Ceper → Bandara Soekarno-Hatta.</p>
+      <table><tr><th>Arah</th><th>Berangkat</th><th>Tiba</th></tr>
+        <tr><td>Bogor → Bandara</td><td>04.52</td><td>06.46</td></tr>
+        <tr><td>Bogor → Bandara</td><td>09.00</td><td>10.46</td></tr>
+        <tr><td>Bogor → Bandara</td><td>20.00</td><td>21.46</td></tr>
+        <tr><td>Bandara → Bogor</td><td>06.57</td><td>08.42</td></tr>
+        <tr><td>Bandara → Bogor</td><td>17.57</td><td>19.46</td></tr>
+        <tr><td>Bandara → Bogor</td><td>19.57</td><td>21.45</td></tr>
+      </table>
+      <p class="notice">Jadwal referensi GAPEKA 2026; cek ulang sebelum berangkat. Perjalanan langsung, tidak perlu transit.</p>
+      <h3 style="margin-top:10px">🚆 KA Jarak Jauh</h3>
+      <p>Keberangkatan utama Jakarta melalui <b>Gambir</b> dan <b>Pasar Senen</b>. Contoh koridor: Jakarta–Bandung, Jakarta–Cirebon–Semarang, Jakarta–Yogyakarta–Solo, Jakarta–Surabaya, dan Jakarta–Malang.</p>
+      <p>Jadwal, nama KA, kelas, tarif, dan ketersediaan kursi berubah menurut tanggal. Periksa tanggal perjalanan di <a href="https://booking.kai.id/" target="_blank" rel="noopener">Pemesanan resmi KAI</a> atau <a href="https://access.kai.id/" target="_blank" rel="noopener">Access by KAI</a>.</p>
+    </section>
     <div id="train-list"></div>
   </aside>
+  <button id="chat-launch" onclick="toggleChat()">💬 Live Chat</button>
+  <section id="chat-box" aria-label="Live chat pengguna">
+    <div class="chat-head"><span>💬 Chat Pengguna</span><button onclick="toggleChat()">Tutup</button></div>
+    <div id="chat-messages"><div class="chat-msg">Selamat datang. Masukkan nama dan kirim pesan untuk bergabung.</div></div>
+    <div style="padding:0 9px 6px"><input id="chat-name" maxlength="24" placeholder="Nama pengguna" style="width:100%;padding:8px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:white"></div>
+    <div class="chat-compose"><input id="chat-input" maxlength="500" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Kirim</button></div>
+    <div id="chat-status" style="padding:0 10px 8px;color:#fbbf24;font-size:10px">Mode lokal. Hubungkan Firebase untuk chat lintas perangkat.</div>
+  </section>
 </div>
 
 <!-- Leaflet JS -->
@@ -506,7 +550,11 @@
 
     // Lintas Tanjung Priok
     ANC:  { name: "Ancol", lat: -6.1277, lng: 106.8442 },
-    TPK:  { name: "Tanjung Priok", lat: -6.1107, lng: 106.8814 }
+    TPK:  { name: "Tanjung Priok", lat: -6.1107, lng: 106.8814 },
+    BNIC: { name: "BNI City (Sudirman Baru)", lat: -6.2003, lng: 106.8229 },
+    RWBY: { name: "Rawa Buaya", lat: -6.1627, lng: 106.7230 },
+    BTCP: { name: "Batu Ceper", lat: -6.1714, lng: 106.6654 },
+    SHIA: { name: "Bandara Soekarno-Hatta", lat: -6.1256, lng: 106.6559 }
   };
 
   // =========================================================================
@@ -537,6 +585,11 @@
       name: "Lin Tanjung Priok",
       color: "#ec4899", // Pink
       path: ["JAKK", "KPB", "ANC", "TPK"]
+    },
+    BASOETTA: {
+      name: "Commuter Line Basoetta",
+      color: "#a78bfa",
+      path: ["BOO", "DPB", "MRI", "BNIC", "DU", "RWBY", "BTCP", "SHIA"]
     }
   };
 
@@ -562,7 +615,12 @@
       fillOpacity: 1
     }).addTo(map);
 
-    marker.bindPopup(`<b>Stasiun ${st.name} (${code})</b><br>Koordinat: ${st.lat}, ${st.lng}`);
+    const mapsSearch = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Stasiun " + st.name)}`;
+    const mapsDirections = `https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lng}`;
+    marker.bindPopup(`<div class="station-popup" style="min-width:190px;color:#0f172a"><b>Stasiun ${st.name}</b><br>Kode: ${code}<br>Koordinat: ${st.lat.toFixed(5)}, ${st.lng.toFixed(5)}<hr><a href="${mapsSearch}" target="_blank" rel="noopener">Buka detail di Google Maps ↗</a><br><a href="${mapsDirections}" target="_blank" rel="noopener">Petunjuk arah ↗</a></div>`);
+    marker.on('click', () => {
+      map.setView([st.lat, st.lng], Math.max(map.getZoom(), 14));
+    });
     marker.bindTooltip(st.name, {
       permanent: false,
       direction: 'top',
@@ -899,6 +957,86 @@
   function toggleSidebar() {
     document.getElementById("sidebar").classList.toggle("hidden");
   }
+
+
+  // =========================================================================
+  // 7. LIVE CHAT
+  // =========================================================================
+  // Agar chat benar-benar lintas perangkat, isi konfigurasi Firebase project
+  // (Realtime Database) di bawah. Tanpa konfigurasi, chat hanya tersimpan lokal.
+  const FIREBASE_CONFIG = null; // Tempel object firebaseConfig dari Firebase Console.
+  let chatDb = null;
+  let chatReady = false;
+  const localChatKey = "krl_jabodetabek_chat_v1";
+
+  function toggleChat() {
+    document.getElementById("chat-box").classList.toggle("open");
+  }
+  function renderChatMessage(msg) {
+    const box = document.getElementById("chat-messages");
+    const row = document.createElement("div");
+    row.className = "chat-msg";
+    const who = document.createElement("b");
+    who.textContent = (msg.name || "Pengguna") + ": ";
+    const body = document.createElement("span");
+    body.textContent = msg.text || "";
+    const time = document.createElement("small");
+    time.style.cssText = "display:block;color:#94a3b8;margin-top:3px";
+    time.textContent = msg.time || "";
+    row.append(who, body, time);
+    box.appendChild(row);
+    box.scrollTop = box.scrollHeight;
+  }
+  function loadLocalChat() {
+    let items = [];
+    try { items = JSON.parse(localStorage.getItem(localChatKey) || "[]"); } catch(e) {}
+    document.getElementById("chat-messages").innerHTML = "";
+    items.slice(-60).forEach(renderChatMessage);
+  }
+  async function initSharedChat() {
+    if (!FIREBASE_CONFIG) { loadLocalChat(); return; }
+    try {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js";
+        script.onload = resolve; script.onerror = reject; document.head.appendChild(script);
+      });
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js";
+        script.onload = resolve; script.onerror = reject; document.head.appendChild(script);
+      });
+      const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+      chatDb = firebase.database(app);
+      chatReady = true;
+      document.getElementById("chat-status").textContent = "Terhubung: pesan dibagikan ke pengguna lain.";
+      document.getElementById("chat-messages").innerHTML = "";
+      chatDb.ref("krl-public-chat/messages").limitToLast(60).on("child_added", snap => renderChatMessage(snap.val()));
+    } catch (err) {
+      document.getElementById("chat-status").textContent = "Gagal menghubungkan Firebase. Periksa konfigurasi dan aturan database.";
+      loadLocalChat();
+    }
+  }
+  async function sendChat() {
+    const nameInput = document.getElementById("chat-name");
+    const textInput = document.getElementById("chat-input");
+    const name = nameInput.value.trim().slice(0,24) || "Pengguna";
+    const text = textInput.value.trim();
+    if (!text) return;
+    const msg = { name, text, time: new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}) };
+    if (chatReady && chatDb) {
+      try { await chatDb.ref("krl-public-chat/messages").push(msg); }
+      catch(e) { alert("Pesan gagal dikirim. Periksa koneksi."); return; }
+    } else {
+      let items = [];
+      try { items = JSON.parse(localStorage.getItem(localChatKey) || "[]"); } catch(e) {}
+      items.push(msg);
+      localStorage.setItem(localChatKey, JSON.stringify(items.slice(-60)));
+      renderChatMessage(msg);
+    }
+    textInput.value = "";
+  }
+  initSharedChat();
 
   // Jalankan pertama kali dan perbarui setiap 2 detik
   updateSimulation();
