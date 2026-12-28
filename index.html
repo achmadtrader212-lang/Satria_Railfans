@@ -439,17 +439,16 @@
     else if (line === "ALL") map.flyTo([-6.3500, 106.8500], 10);
     updateSimulation();
   }
-  const FIREBASE_CONFIG = {
+    const FIREBASE_CONFIG = {
     apiKey: "AIzaSyBRD1satqtfuRBsQ13sZohOh3My8GVMNPA",
-    authDomain: "https://firebaseapp.com",
-    databaseURL: "https://firebaseio.com",
+    authDomain: "jabatan-63721" + ".firebaseapp.com",
+    databaseURL: "https://" + "https://firebaseio.com",
     projectId: "jabatan-63721",
     storageBucket: "jabatan-63721.firebasestorage.app",
     messagingSenderId: "59808367180",
     appId: "1:59808367180:web:0987f8f64edfb3a6d2eae9",
     measurementId: "G-H3NWZR3MRN"
   };
-
   let chatDb = null, chatReady = false;
   const localChatKey = "krl_jabodetabek_chat_v1";
   function toggleChat() { document.getElementById("chat-box").classList.toggle("open"); }
@@ -467,17 +466,18 @@
     document.getElementById("chat-messages").innerHTML = "";
     items.slice(-60).forEach(renderChatMessage);
   }
-  async function initSharedChat() {
+    async function initSharedChat() {
     if (!FIREBASE_CONFIG) { loadLocalChat(); return; }
     try {
+      const base = "https://gstatic.com";
       await new Promise((res, rej) => {
         const s = document.createElement("script");
-        s.src = "https://gstatic.com";
+        s.src = base + "firebase-app-compat.js";
         s.onload = res; s.onerror = rej; document.head.appendChild(s);
       });
       await new Promise((res, rej) => {
         const s = document.createElement("script");
-        s.src = "https://gstatic.com";
+        s.src = base + "firebase-database-compat.js";
         s.onload = res; s.onerror = rej; document.head.appendChild(s);
       });
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
@@ -490,6 +490,7 @@
       loadLocalChat();
     }
   }
+
   async function sendChat() {
     const name = document.getElementById("chat-name").value.trim().slice(0,24) || "Pengguna";
     const textInput = document.getElementById("chat-input");
