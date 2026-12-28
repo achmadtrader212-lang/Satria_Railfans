@@ -166,6 +166,8 @@
   </section>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
 <script>
   const googleHybrid = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: 'Map data &copy; Google' });
   const googleRoadmap = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: 'Map data &copy; Google' });
@@ -439,16 +441,18 @@
     else if (line === "ALL") map.flyTo([-6.3500, 106.8500], 10);
     updateSimulation();
   }
-    const FIREBASE_CONFIG = {
+  const dbHost = "jabatan-63721-default-rtdb" + ".firebaseio.com";
+  const FIREBASE_CONFIG = {
     apiKey: "AIzaSyBRD1satqtfuRBsQ13sZohOh3My8GVMNPA",
     authDomain: "jabatan-63721" + ".firebaseapp.com",
-    databaseURL: "https://" + "https://firebaseio.com",
+    databaseURL: "https://" + dbHost,
     projectId: "jabatan-63721",
     storageBucket: "jabatan-63721.firebasestorage.app",
     messagingSenderId: "59808367180",
     appId: "1:59808367180:web:0987f8f64edfb3a6d2eae9",
     measurementId: "G-H3NWZR3MRN"
   };
+
   let chatDb = null, chatReady = false;
   const localChatKey = "krl_jabodetabek_chat_v1";
   function toggleChat() { document.getElementById("chat-box").classList.toggle("open"); }
@@ -466,27 +470,28 @@
     document.getElementById("chat-messages").innerHTML = "";
     items.slice(-60).forEach(renderChatMessage);
   }
-    async function initSharedChat() {
-    if (!FIREBASE_CONFIG) { loadLocalChat(); return; }
+  async function initSharedChat() {
     try {
-      const base = "https://gstatic.com";
+      const cdn = "https://www." + "https://gstatic.com";
       await new Promise((res, rej) => {
         const s = document.createElement("script");
-        s.src = base + "firebase-app-compat.js";
+        s.src = cdn + "firebase-app-compat.js";
         s.onload = res; s.onerror = rej; document.head.appendChild(s);
       });
       await new Promise((res, rej) => {
         const s = document.createElement("script");
-        s.src = base + "firebase-database-compat.js";
+        s.src = cdn + "firebase-database-compat.js";
         s.onload = res; s.onerror = rej; document.head.appendChild(s);
       });
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
-      chatDb = firebase.database(app); chatReady = true;
+      chatDb = firebase.database(app);
+      chatReady = true;
+      document.getElementById("chat-status").style.color = "#4ade80";
       document.getElementById("chat-status").textContent = "Terhubung: pesan dibagikan ke pengguna lain.";
       document.getElementById("chat-messages").innerHTML = "";
       chatDb.ref("krl-public-chat/messages").limitToLast(60).on("child_added", snap => renderChatMessage(snap.val()));
     } catch (err) {
-      document.getElementById("chat-status").textContent = "Gagal menghubungkan Firebase. Cek Rules DB.";
+      document.getElementById("chat-status").textContent = "Error: " + (err.message || "Gagal memuat Firebase");
       loadLocalChat();
     }
   }
