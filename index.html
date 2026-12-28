@@ -54,28 +54,25 @@
     .info-panel a { color:#7dd3fc; text-decoration:none; }
     .info-panel table { width:100%; border-collapse:collapse; margin:6px 0; font-size:.71rem; }
     .info-panel td,.info-panel th { padding:4px 3px; border-bottom:1px solid #334155; text-align:left; }
-        #chat-launch {
-      position: fixed;
-      left: 70px;
-      top: 16px;
-      z-index: 9999;
+         #chat-launch {
       background: #0284c7;
       color: white;
-      border: 2px solid #38bdf8;
-      border-radius: 30px;
-      padding: 10px 18px;
-      font-size: 0.92rem;
+      border: 1px solid #38bdf8;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     }
 
     #chat-box {
       display: none;
-      position: fixed;
-      left: 24px;
-      top: 70px;
-      width: 380px;
+      position: absolute;
+      right: 416px;
+      top: 16px;
+      width: 360px;
       height: 430px;
       z-index: 9999;
       background: #0f172a;
@@ -100,19 +97,19 @@
 <div id="app">
   <div id="map"></div>
   <aside id="sidebar">
-    <div class="sidebar-header">
+        <div class="sidebar-header">
       <div class="header-top">
         <div class="brand-title">
           <span>Radar Kereta Indonesia</span>
           <span class="live-badge">LIVE VIEW</span>
         </div>
+        <button id="chat-launch" onclick="toggleChat()">💬 Live Chat</button>
       </div>
       <div class="clock-bar">
         <span>Pembaruan posisi tiap 2 detik</span>
         <span id="live-clock">--:--:-- WIB</span>
       </div>
     </div>
-
     <div class="controls">
       <input type="text" id="search-input" class="search-box" placeholder="Cari Nomor/Nama KA, Stasiun, atau Tujuan..." oninput="renderTrainList()" />
       <div class="filter-chips" id="line-filters">
@@ -149,7 +146,7 @@
     <div id="train-list"></div>
   </aside>
 
-  <button id="chat-launch" onclick="toggleChat()">💬 Live Chat</button>
+
   <section id="chat-box" aria-label="Live chat pengguna">
     <div class="chat-head"><span>💬 Chat Pengguna</span><button onclick="toggleChat()">Tutup</button></div>
     <div id="chat-messages"><div class="chat-msg">Selamat datang. Masukkan nama dan kirim pesan untuk bergabung.</div></div>
