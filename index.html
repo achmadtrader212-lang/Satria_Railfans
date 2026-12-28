@@ -470,9 +470,12 @@
     document.getElementById("chat-messages").innerHTML = "";
     items.slice(-60).forEach(renderChatMessage);
   }
-  async function initSharedChat() {
+    async function initSharedChat() {
     try {
-      const cdn = "https://www." + "https://gstatic.com";
+      const host = ["www", "gstatic", "com"].join(".");
+      const path = ["firebasejs", "10.14.1"].join("/");
+      const cdn = "https://" + host + "/" + path + "/";
+
       await new Promise((res, rej) => {
         const s = document.createElement("script");
         s.src = cdn + "firebase-app-compat.js";
@@ -483,6 +486,7 @@
         s.src = cdn + "firebase-database-compat.js";
         s.onload = res; s.onerror = rej; document.head.appendChild(s);
       });
+
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
       chatDb = firebase.database(app);
       chatReady = true;
@@ -491,7 +495,7 @@
       document.getElementById("chat-messages").innerHTML = "";
       chatDb.ref("krl-public-chat/messages").limitToLast(60).on("child_added", snap => renderChatMessage(snap.val()));
     } catch (err) {
-      document.getElementById("chat-status").textContent = "Error: " + (err.message || "Gagal memuat Firebase");
+      document.getElementById("chat-status").textContent = "Error: " + (err && err.message ? err.message : "Cek koneksi/URL Firebase");
       loadLocalChat();
     }
   }
