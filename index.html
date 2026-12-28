@@ -65,24 +65,37 @@
     .info-panel a { color:#7dd3fc; text-decoration:none; }
     .info-panel table { width:100%; border-collapse:collapse; margin:6px 0; font-size:.71rem; }
     .info-panel td,.info-panel th { padding:4px 3px; border-bottom:1px solid #334155; text-align:left; }
-         #chat-launch {
+    .top-center-bar {
+      position: fixed;
+      top: 16px;
+      left: calc((100% - 400px) / 2);
+      transform: translateX(-50%);
+      z-index: 10000;
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      align-items: center;
+    }
+
+    #mobile-jump-btn, #chat-launch {
       background: #0284c7;
-      color: white;
-      border: 1px solid #38bdf8;
+      color: #ffffff;
+      border: 2px solid #38bdf8;
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
+      padding: 8px 16px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
     }
 
     #chat-box {
       display: none;
-      position: absolute;
-      right: 416px;
-      top: 16px;
+      position: fixed;
+      top: 66px;
+      left: calc((100% - 400px) / 2);
+      transform: translateX(-50%);
       width: 360px;
       height: 430px;
       z-index: 9999;
@@ -102,23 +115,7 @@
     .chat-compose input { min-width:0; flex:1; padding:9px; border-radius:7px; border:1px solid #475569; background:#1e293b; color:white; }
     .chat-compose button,.chat-head button { border:0; border-radius:7px; padding:8px 10px; background:#0284c7; color:white; cursor:pointer; }
     .station-popup a { color:#0369a1; }
-     #mobile-jump-btn {
-      position: fixed;
-      right: 16px;
-      top: 16px;
-      z-index: 10000;
-      background: #0284c7;
-      color: #ffffff;
-      border: 2px solid #38bdf8;
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
-    }
-
-  </style>
+    </style>
 </head>
 <body>
 <div id="app">
@@ -173,8 +170,10 @@
     </section>
     <div id="train-list"></div>
   </aside>
-
-
+  <div class="top-center-bar">
+    <button id="mobile-jump-btn" onclick="jumpToSidebar()">☰ Menu</button>
+    <button id="chat-launch" onclick="toggleChat()">💬 Live Chat</button>
+  </div>
   <section id="chat-box" aria-label="Live chat pengguna">
     <div class="chat-head"><span>💬 Chat Pengguna</span><button onclick="toggleChat()">Tutup</button></div>
     <div id="chat-messages"><div class="chat-msg">Selamat datang. Masukkan nama dan kirim pesan untuk bergabung.</div></div>
