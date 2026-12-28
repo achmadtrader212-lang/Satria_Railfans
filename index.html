@@ -247,7 +247,7 @@
     GMR_YK: { line: "LUARKOTA", relation: "Gambir - Yogyakarta - Solo (KA Taksaka / Argo Lawu)", stops: [["GMR",0],["JNG",12],["CKP",65],["CN",155],["PWT",265],["YK",385],["SLO",435]] },
     GMR_SGU: { line: "LUARKOTA", relation: "Gambir - Semarang - Surabaya (KA Argo Bromo Anggrek)", stops: [["GMR",0],["CKP",65],["CN",150],["SMT",295],["MN",420],["SGU",510]] }
   };
-    const SCHEDULES = new Array();
+    const SCHEDULES = [];
   function generateDailySchedules() {
     let kaCounter = 1001;
     const patterns = [
@@ -294,7 +294,7 @@
   generateDailySchedules();
 
   let currentLineFilter = "ALL";
-  let activeTrains = new Array();
+  let activeTrains = [];
   const trainMarkers = {};
 
   function getCurrentMinutesOfDay() {
@@ -313,7 +313,7 @@
 
   function calculateActiveTrains() {
     const nowMin = getCurrentMinutesOfDay();
-    const results = new Array();
+    const results = [];
     SCHEDULES.forEach(sch => {
       const tpl = ROUTE_TEMPLATES[sch.templateKey];
       const stops = tpl.stops;
@@ -397,16 +397,17 @@
     updateSimulation();
   }
 
- const firebaseConfig = {
-  apiKey: "AIzaSyBRD1satqtfuRBsQ13sZohOh3My8GVMNPA",
-  authDomain: "jabatan-63721.firebaseapp.com",
-  databaseURL: "https://jabatan-63721-default-rtdb.firebaseio.com",
-  projectId: "jabatan-63721",
-  storageBucket: "jabatan-63721.firebasestorage.app",
-  messagingSenderId: "59808367180",
-  appId: "1:59808367180:web:0987f8f64edfb3a6d2eae9",
-  measurementId: "G-H3NWZR3MRN"
-};
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyBRD1satqtfuRBsQ13sZohOh3My8GVMNPA",
+    authDomain: "https://firebaseapp.com",
+    databaseURL: "https://firebaseio.com",
+    projectId: "jabatan-63721",
+    storageBucket: "jabatan-63721.firebasestorage.app",
+    messagingSenderId: "59808367180",
+    appId: "1:59808367180:web:0987f8f64edfb3a6d2eae9",
+    measurementId: "G-H3NWZR3MRN"
+  };
+
   let chatDb = null, chatReady = false;
   const localChatKey = "krl_jabodetabek_chat_v1";
   function toggleChat() { document.getElementById("chat-box").classList.toggle("open"); }
@@ -419,7 +420,7 @@
     row.append(who, body, time); box.appendChild(row); box.scrollTop = box.scrollHeight;
   }
   function loadLocalChat() {
-    let items = new Array();
+    let items = [];
     try { items = JSON.parse(localStorage.getItem(localChatKey) || "[]"); } catch(e) {}
     document.getElementById("chat-messages").innerHTML = "";
     items.slice(-60).forEach(renderChatMessage);
@@ -427,27 +428,14 @@
   async function initSharedChat() {
     if (!FIREBASE_CONFIG) { loadLocalChat(); return; }
     try {
-        async function initSharedChat() {
-    if (!FIREBASE_CONFIG) { loadLocalChat(); return; }
-    try {
-      // --- HAPUS 2 BARIS LAMA DI SINI, LALU TEMPEL KODE BARU DI BAWAH ---
-      await new Promise((res, rej) => {
-        const s = document.createElement("script");
-        s.src = "https://gstatic.com";
-        s.onload = res; s.onerror = rej; document.head.appendChild(s);
-      });
-      await new Promise((res, rej) => {
-        const s = document.createElement("script");
-        s.src = "https://gstatic.com";
-        s.onload = res; s.onerror = rej; document.head.appendChild(s);
-      });
-
+      await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://gstatic.com"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://gstatic.com"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
       chatDb = firebase.database(app); chatReady = true;
       document.getElementById("chat-status").textContent = "Terhubung: pesan dibagikan ke pengguna lain.";
       document.getElementById("chat-messages").innerHTML = "";
       chatDb.ref("krl-public-chat/messages").limitToLast(60).on("child_added", snap => renderChatMessage(snap.val()));
-    } catch (err) { document.getElementById("chat-status").textContent = "Gagal menghubungkan Firebase."; loadLocalChat(); }
+    } catch (err) { document.getElementById("chat-status").textContent = "Gagal menghubungkan Firebase. Cek Rules DB."; loadLocalChat(); }
   }
   async function sendChat() {
     const name = document.getElementById("chat-name").value.trim().slice(0,24) || "Pengguna";
@@ -458,7 +446,7 @@
     if (chatReady && chatDb) {
       try { await chatDb.ref("krl-public-chat/messages").push(msg); } catch(e) { alert("Pesan gagal dikirim."); return; }
     } else {
-      let items = new Array();
+      let items = [];
       try { items = JSON.parse(localStorage.getItem(localChatKey) || "[]"); } catch(e) {}
       items.push(msg); localStorage.setItem(localChatKey, JSON.stringify(items.slice(-60)));
       renderChatMessage(msg);
