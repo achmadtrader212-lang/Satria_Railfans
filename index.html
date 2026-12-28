@@ -8,7 +8,14 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     body, html { height: 100%; width: 100%; min-width: 1280px; overflow: hidden; background-color: #0f172a; color: #f8fafc; }
-    #app { display: flex; flex-direction: row; height: 100vh; width: 100%; position: relative; }
+    #app {
+      display: flex;
+      flex-direction: row;
+      height: 100dvh;
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+    }
     #map { flex: 1; height: 100%; z-index: 1; }
     #sidebar { width: 400px; height: 100%; background: rgba(15, 23, 42, 0.96); border-left: 1px solid #334155; display: flex; flex-direction: column; z-index: 1000; box-shadow: -4px 0 15px rgba(0, 0, 0, 0.5); }
     .sidebar-header { padding: 16px 20px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid #334155; }
@@ -47,8 +54,36 @@
     .info-panel a { color:#7dd3fc; text-decoration:none; }
     .info-panel table { width:100%; border-collapse:collapse; margin:6px 0; font-size:.71rem; }
     .info-panel td,.info-panel th { padding:4px 3px; border-bottom:1px solid #334155; text-align:left; }
-    #chat-launch { position:absolute; left:22px; bottom:22px; z-index:1200; background:#0284c7; color:white; border:0; border-radius:30px; padding:12px 17px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px #0008; }
-    #chat-box { display:none; position:absolute; left:22px; bottom:78px; width:350px; height:420px; z-index:1300; background:#0f172a; border:1px solid #38bdf8; border-radius:12px; box-shadow:0 8px 28px #0009; overflow:hidden; flex-direction:column; }
+   #chat-launch {
+      position: fixed;
+      left: 24px;
+      bottom: 28px;
+      z-index: 9999;
+      background: #0284c7;
+      color: white;
+      border: 2px solid #38bdf8;
+      border-radius: 30px;
+      padding: 14px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    }
+    #chat-box {
+      display: none;
+      position: fixed;
+      left: 24px;
+      bottom: 90px;
+      width: 360px;
+      height: 430px;
+      z-index: 9999;
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      flex-direction: column;
+    }
     #chat-box.open { display:flex; }
     .chat-head { padding:12px; background:#1e293b; display:flex; justify-content:space-between; align-items:center; font-weight:700; }
     #chat-messages { flex:1; overflow:auto; padding:10px; display:flex; flex-direction:column; gap:8px; }
