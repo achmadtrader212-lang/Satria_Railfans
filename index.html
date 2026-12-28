@@ -507,7 +507,26 @@
     if (!text) return;
     const msg = { name, text, time: new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}) };
     if (chatReady && chatDb) {
-      try { await chatDb.ref("krl-public-chat/messages").push(msg); } catch(e) { alert("Pesan gagal dikirim."); return; }
+      try {
+        const ref = chatDb.ref("krl-public-chat/messages");
+        await ref.push(msg);
+        // Pembersihan otomatis: pertahankan maksimal 100 pesan terbaru
+        ref.once("value", snap => {
+          const total = snap.numChildren();
+          if (total > 100) {
+            let hapus = total - 100;
+            snap.forEach(child => {
+              if (hapus > 0) {
+                child.ref.remove();
+                hapus--;
+              }
+            });
+          }
+        });
+      } catch(e) {
+        alert("Pesan gagal dikirim.");
+        return;
+      }
     } else {
       let items = [];
       try { items = JSON.parse(localStorage.getItem(localChatKey) || "[]"); } catch(e) {}
@@ -516,6 +535,7 @@
     }
     textInput.value = "";
   }
+
   initSharedChat();
   updateSimulation();
   setInterval(updateSimulation, 2000);
